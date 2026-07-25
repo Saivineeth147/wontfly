@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = ["crates/preflight-core", "crates/preflight-github", "crates/preflight-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/Saivineeth147/preflight"
+homepage = "https://github.com/Saivineeth147/preflight"
+authors = ["Sai Vineeth <saivineeth147@gmail.com>"]
+rust-version = "1.97"
+keywords = ["github-actions", "ci", "lint", "workflow", "devops"]
+categories = ["command-line-utilities", "development-tools"]
+
+[workspace.dependencies]
+preflight-core = { version = "0.1.0", path = "crates/preflight-core" }
+preflight-github = { version = "0.1.0", path = "crates/preflight-github" }
+
+# Hardened distribution profile: thin LTO + single CGU.
+# Use `cargo build --profile release-dist` for shipped binaries.
+[profile.release-dist]
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+strip = true
