@@ -1,4 +1,4 @@
-# preflight — Design & Engineering Standards
+# wontfly — Design & Engineering Standards
 
 Internal engineering doc. The bar is "what a serious org ships when it open-sources a
 tool": a pure, testable core; I/O isolated behind mockable traits; every failure mode
@@ -20,11 +20,11 @@ GitLab/CircleCI, where no local checker exists.
 
 | crate | responsibility | how it's tested |
 |-------|----------------|-----------------|
-| `preflight-core` | domain: workflow parser, models, `Finding`/`Severity`, check traits. **No I/O.** | unit + snapshot |
-| `preflight-github` | live-state provider (GitHub API) behind a `StateProvider` trait | `wiremock` (no network) |
-| `preflight-checks` | checks = core model + `StateProvider` → findings | fake provider (no network) |
-| `preflight-actionlint` | detect/invoke bundled `actionlint`, parse & merge its findings | recorded-output fixtures |
-| `preflight-cli` | the `preflight` binary: clap, config, rendering (human + `--json`), exit codes | `assert_cmd` + `insta` |
+| `wontfly-core` | domain: workflow parser, models, `Finding`/`Severity`, check traits. **No I/O.** | unit + snapshot |
+| `wontfly-github` | live-state provider (GitHub API) behind a `StateProvider` trait | `wiremock` (no network) |
+| `wontfly-checks` | checks = core model + `StateProvider` → findings | fake provider (no network) |
+| `wontfly-actionlint` | detect/invoke bundled `actionlint`, parse & merge its findings | recorded-output fixtures |
+| `wontfly-cli` | the `wontfly` binary: clap, config, rendering (human + `--json`), exit codes | `assert_cmd` + `insta` |
 
 Rule: the model and check logic never perform I/O; every network call sits behind a trait
 so the entire suite runs offline, tokenless, deterministically.

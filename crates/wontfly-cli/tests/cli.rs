@@ -1,5 +1,5 @@
 //! CI-safe integration tests. Nothing here touches the real network: the online
-//! paths point `PREFLIGHT_API_BASE` at a local `wiremock` server, and the rest run
+//! paths point `WONTFLY_API_BASE` at a local `wiremock` server, and the rest run
 //! with `--offline`.
 
 use assert_cmd::Command;
@@ -7,8 +7,8 @@ use predicates::prelude::*;
 use wiremock::matchers::{method, path_regex};
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
-fn preflight() -> Command {
-    Command::cargo_bin("preflight").expect("binary builds")
+fn wontfly() -> Command {
+    Command::cargo_bin("wontfly").expect("binary builds")
 }
 
 /// A workflow file in its own temp dir, returned with the dir kept alive.
@@ -37,19 +37,19 @@ async fn mock_github() -> MockServer {
 
 #[test]
 fn help_exits_zero() {
-    preflight().arg("--help").assert().success();
+    wontfly().arg("--help").assert().success();
 }
 
 #[test]
 fn offline_valid_file_is_clean() {
     let (_d, file) = workflow("jobs:\n  b:\n    runs-on: x\n    steps:\n      - run: echo hi\n");
-    preflight().arg("--offline").arg(&file).assert().success();
+    wontfly().arg("--offline").arg(&file).assert().success();
 }
 
 #[test]
 fn malformed_file_exits_one_and_reports() {
     let (_d, file) = workflow("jobs: [this: is: : not");
-    preflight()
+    wontfly()
         .arg("--offline")
         .arg(&file)
         .assert()
@@ -60,7 +60,7 @@ fn malformed_file_exits_one_and_reports() {
 
 #[test]
 fn missing_explicit_path_is_a_tool_error() {
-    preflight()
+    wontfly()
         .arg("--offline")
         .arg("/no/such/workflow.yml")
         .assert()
@@ -71,7 +71,7 @@ fn missing_explicit_path_is_a_tool_error() {
 #[test]
 fn pin_with_offline_is_rejected_rather_than_silently_doing_nothing() {
     let (_d, file) = workflow(ONE_ACTION);
-    preflight()
+    wontfly()
         .arg("--pin")
         .arg("--offline")
         .arg(&file)
@@ -86,8 +86,8 @@ async fn pin_rewrites_the_file_to_a_sha() {
     let server = mock_github().await;
     let (_d, file) = workflow(ONE_ACTION);
 
-    preflight()
-        .env("PREFLIGHT_API_BASE", server.uri())
+    wontfly()
+        .env("WONTFLY_API_BASE", server.uri())
         .arg("--pin")
         .arg(&file)
         .assert()
@@ -107,16 +107,16 @@ async fn pinning_twice_is_a_no_op() {
     let (_d, file) = workflow(ONE_ACTION);
     let base = server.uri();
 
-    preflight()
-        .env("PREFLIGHT_API_BASE", &base)
+    wontfly()
+        .env("WONTFLY_API_BASE", &base)
         .arg("--pin")
         .arg(&file)
         .assert()
         .success();
     let once = std::fs::read_to_string(&file).expect("read");
 
-    preflight()
-        .env("PREFLIGHT_API_BASE", &base)
+    wontfly()
+        .env("WONTFLY_API_BASE", &base)
         .arg("--pin")
         .arg(&file)
         .assert()
@@ -136,8 +136,8 @@ async fn require_pinned_warns_but_does_not_fail_the_build() {
     let (_d, file) = workflow(ONE_ACTION);
 
     // A warning must never change the exit code — only errors gate CI.
-    preflight()
-        .env("PREFLIGHT_API_BASE", server.uri())
+    wontfly()
+        .env("WONTFLY_API_BASE", server.uri())
         .arg("--require-pinned")
         .arg(&file)
         .assert()
@@ -156,8 +156,8 @@ async fn json_output_is_wellformed_and_carries_line_numbers() {
         .await;
     let (_d, file) = workflow(ONE_ACTION);
 
-    let out = preflight()
-        .env("PREFLIGHT_API_BASE", server.uri())
+    let out = wontfly()
+        .env("WONTFLY_API_BASE", server.uri())
         .arg("--json")
         .arg(&file)
         .assert()

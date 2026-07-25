@@ -26,13 +26,13 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
-      - run: cargo build --profile release-dist --target ${{ matrix.target }} -p preflight-ci
+      - run: cargo build --profile release-dist --target ${{ matrix.target }} -p wontfly
 
       - name: Package
         shell: bash
         run: |
-          bin="target/${{ matrix.target }}/release-dist/preflight${{ matrix.ext }}"
-          name="preflight-${{ github.ref_name }}-${{ matrix.target }}"
+          bin="target/${{ matrix.target }}/release-dist/wontfly${{ matrix.ext }}"
+          name="wontfly-${{ github.ref_name }}-${{ matrix.target }}"
           mkdir -p "dist/$name"
           cp "$bin" README.md LICENSE "dist/$name/"
           cd dist

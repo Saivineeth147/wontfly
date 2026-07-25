@@ -1,5 +1,5 @@
 [package]
-name = "preflight-github"
+name = "wontfly-github"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -9,10 +9,10 @@ rust-version.workspace = true
 authors.workspace = true
 homepage.workspace = true
 repository.workspace = true
-description = "GitHub-backed state provider for preflight: resolves action refs, inputs, and secret names."
+description = "GitHub-backed state provider for wontfly: resolves action refs, inputs, and secret names."
 
 [dependencies]
-preflight-core.workspace = true
+wontfly-core.workspace = true
 base64 = "0.22"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
 serde = { version = "1", features = ["derive"] }

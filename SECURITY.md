@@ -3,10 +3,10 @@
 ## Reporting a vulnerability
 
 Please report security issues privately via
-[GitHub Security Advisories](https://github.com/Saivineeth147/preflight/security/advisories/new)
+[GitHub Security Advisories](https://github.com/Saivineeth147/wontfly/security/advisories/new)
 rather than a public issue. I aim to acknowledge within 72 hours.
 
-## What preflight does with your credentials and code
+## What wontfly does with your credentials and code
 
 Worth stating plainly, because this tool reads a token and talks to an API:
 
@@ -17,8 +17,8 @@ Worth stating plainly, because this tool reads a token and talks to an API:
   `GET /repos/{o}/{r}/actions/secrets`, which returns only secret *names* by
   design. There is no code path that can retrieve a secret's value.
 - **Only GitHub is contacted.** The single host is `api.github.com` (overridable
-  via `PREFLIGHT_API_BASE`, which exists so tests can point at a local mock).
-- **Requests are read-only.** Every call is a `GET`. `preflight` never mutates
+  via `WONTFLY_API_BASE`, which exists so tests can point at a local mock).
+- **Requests are read-only.** Every call is a `GET`. `wontfly` never mutates
   anything on GitHub.
 - **`--pin` writes to your workflow files only.** It rewrites `uses:` lines in
   the files you pointed it at, and nothing else. Run it on a clean working tree

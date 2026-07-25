@@ -1,4 +1,4 @@
-//! GitHub-backed [`StateProvider`] for preflight.
+//! GitHub-backed [`StateProvider`] for wontfly.
 //!
 //! All I/O lives here. Every method degrades instead of failing: a network error,
 //! rate-limit, or permission problem becomes `Unknown` / `None` / `Unavailable` —
@@ -7,9 +7,9 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use preflight_core::ActionRef;
-use preflight_core::check::{RefStatus, SecretVisibility, StateProvider};
-use preflight_core::workflow::ParsedWorkflow;
+use wontfly_core::ActionRef;
+use wontfly_core::check::{RefStatus, SecretVisibility, StateProvider};
+use wontfly_core::workflow::ParsedWorkflow;
 
 /// A thin GitHub REST client. The base URL is injectable so tests point it at a
 /// `wiremock` server and never touch the network.
@@ -28,7 +28,7 @@ impl GitHubClient {
 
     pub fn with_base(base: String, token: Option<String>) -> Self {
         let http = reqwest::Client::builder()
-            .user_agent("preflight")
+            .user_agent("wontfly")
             .build()
             .expect("reqwest client builds");
         GitHubClient { http, base, token }
@@ -74,7 +74,7 @@ impl GitHubClient {
                         .await
                         .ok()
                         .map(|c| c.sha)
-                        .filter(|s| preflight_core::workflow::is_commit_sha(s));
+                        .filter(|s| wontfly_core::workflow::is_commit_sha(s));
                     (RefStatus::Exists, sha)
                 }
                 404 | 422 => (RefStatus::Missing, None),

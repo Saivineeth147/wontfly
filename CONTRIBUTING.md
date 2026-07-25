@@ -33,12 +33,12 @@ the mock tests too — those paths decide whether we stay quiet or cry wolf.
 
 ## Architecture
 
-- `preflight-core` — pure. Parsing, the check engine, SHA rewriting. No I/O.
-- `preflight-github` — every network call, behind the `StateProvider` trait.
-- `preflight-cli` — argument parsing, discovery, rendering.
+- `wontfly-core` — pure. Parsing, the check engine, SHA rewriting. No I/O.
+- `wontfly-github` — every network call, behind the `StateProvider` trait.
+- `wontfly-cli` — argument parsing, discovery, rendering.
 
 Keeping I/O behind one seam is what makes the engine testable without a token.
-Please don't introduce network calls into `preflight-core`.
+Please don't introduce network calls into `wontfly-core`.
 
 ## Commits and PRs
 

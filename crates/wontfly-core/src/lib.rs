@@ -1,4 +1,4 @@
-//! preflight-core — the reality layer for CI pre-flight checks.
+//! wontfly-core — the reality layer for CI pre-flight checks.
 //!
 //! The wedge that a static linter (actionlint) structurally can't cover:
 //! validating a workflow against what actually exists — action versions,

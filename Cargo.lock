@@ -856,46 +856,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "preflight-ci"
-version = "0.1.0"
-dependencies = [
- "assert_cmd",
- "clap",
- "predicates",
- "preflight-core",
- "preflight-github",
- "serde_json",
- "tempfile",
- "tokio",
- "wiremock",
-]
-
-[[package]]
-name = "preflight-core"
-version = "0.1.0"
-dependencies = [
- "pretty_assertions",
- "regex",
- "serde_yaml_ng",
- "thiserror",
-]
-
-[[package]]
-name = "preflight-github"
-version = "0.1.0"
-dependencies = [
- "base64",
- "futures",
- "preflight-core",
- "reqwest",
- "serde",
- "serde_json",
- "serde_yaml_ng",
- "tokio",
- "wiremock",
-]
-
-[[package]]
 name = "pretty_assertions"
 version = "1.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1757,6 +1717,46 @@ dependencies = [
  "serde_json",
  "tokio",
  "url",
+]
+
+[[package]]
+name = "wontfly"
+version = "0.1.0"
+dependencies = [
+ "assert_cmd",
+ "clap",
+ "predicates",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "wiremock",
+ "wontfly-core",
+ "wontfly-github",
+]
+
+[[package]]
+name = "wontfly-core"
+version = "0.1.0"
+dependencies = [
+ "pretty_assertions",
+ "regex",
+ "serde_yaml_ng",
+ "thiserror",
+]
+
+[[package]]
+name = "wontfly-github"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "futures",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "serde_yaml_ng",
+ "tokio",
+ "wiremock",
+ "wontfly-core",
 ]
 
 [[package]]

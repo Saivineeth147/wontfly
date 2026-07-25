@@ -1,4 +1,4 @@
-//! `preflight` — catch CI-config errors before you push.
+//! `wontfly` — catch CI-config errors before you push.
 //!
 //! Pipeline: discover workflow files → parse (pure) → resolve live GitHub state
 //! (the one I/O step) → check (pure) → render. Exit `0` clean, `1` on any error
@@ -10,14 +10,14 @@ use std::process::{Command, ExitCode};
 use std::{env, fs};
 
 use clap::Parser;
-use preflight_core::check::{Finding, Options, Severity, check_workflow_with};
-use preflight_core::pin::{Pin, pin_source};
-use preflight_core::workflow::parse;
-use preflight_github::GitHubClient;
+use wontfly_core::check::{Finding, Options, Severity, check_workflow_with};
+use wontfly_core::pin::{Pin, pin_source};
+use wontfly_core::workflow::parse;
+use wontfly_github::GitHubClient;
 
 #[derive(Parser)]
 #[command(
-    name = "preflight",
+    name = "wontfly",
     version,
     about = "Catch CI-config errors before you push."
 )]
@@ -48,7 +48,7 @@ async fn main() -> ExitCode {
     match run(Cli::parse()).await {
         Ok(code) => code,
         Err(msg) => {
-            eprintln!("preflight: {msg}");
+            eprintln!("wontfly: {msg}");
             ExitCode::from(2)
         }
     }
@@ -248,7 +248,7 @@ fn parse_repo_slug(slug: &str) -> Option<(String, String)> {
 
 fn make_client(token: Option<String>) -> GitHubClient {
     // Hidden override so integration tests can point at a mock server.
-    match env::var("PREFLIGHT_API_BASE") {
+    match env::var("WONTFLY_API_BASE") {
         Ok(base) if !base.is_empty() => GitHubClient::with_base(base, token),
         _ => GitHubClient::new(token),
     }

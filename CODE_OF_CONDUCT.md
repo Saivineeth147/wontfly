@@ -18,7 +18,7 @@ Harassment, personal attacks, discriminatory language, or sustained disruption.
 ## Enforcement
 
 Report concerns to the maintainer via
-[GitHub Security Advisories](https://github.com/Saivineeth147/preflight/security/advisories/new)
+[GitHub Security Advisories](https://github.com/Saivineeth147/wontfly/security/advisories/new)
 or a direct message. Reports are handled confidentially. Maintainers may remove
 comments, commits, or contributors that violate this policy.
 

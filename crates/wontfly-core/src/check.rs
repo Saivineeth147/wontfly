@@ -180,7 +180,7 @@ pub fn check_workflow_with(
                         Some(u.location.clone()),
                         format!(
                             "`{}` is not pinned to a commit SHA — tags are mutable, so this \
-                             action's code can change under you (run `preflight --pin` to fix)",
+                             action's code can change under you (run `wontfly --pin` to fix)",
                             u.raw
                         ),
                         u.line,

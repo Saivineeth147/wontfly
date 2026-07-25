@@ -1,5 +1,5 @@
 [package]
-name = "preflight-ci"
+name = "wontfly"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -12,12 +12,12 @@ repository.workspace = true
 description = "Catch CI-config errors before you push — the live-state ones a static linter can't see."
 
 [[bin]]
-name = "preflight"
+name = "wontfly"
 path = "src/main.rs"
 
 [dependencies]
-preflight-core.workspace = true
-preflight-github.workspace = true
+wontfly-core.workspace = true
+wontfly-github.workspace = true
 clap = { version = "4", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

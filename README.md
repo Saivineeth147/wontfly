@@ -1,8 +1,8 @@
-# preflight
+# wontfly
 
 **Catch the CI failures a linter can't see — before you push.**
 
-[![CI](https://github.com/Saivineeth147/preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivineeth147/preflight/actions/workflows/ci.yml)
+[![CI](https://github.com/Saivineeth147/wontfly/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivineeth147/wontfly/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Rust](https://img.shields.io/badge/rust-1.97%2B-orange.svg)](https://www.rust-lang.org)
 
@@ -16,10 +16,10 @@ The YAML was perfectly valid. Every static linter passed it. The version just
 doesn't exist — and nothing on your machine knew that, because knowing it
 requires asking GitHub.
 
-`preflight` asks.
+`wontfly` asks.
 
 ```console
-$ preflight
+$ wontfly
 .github/workflows/ci.yml:7 ✗ `actions/checkout@v99` — version `v99` does not exist (the run fails immediately) [build:0]
 .github/workflows/ci.yml:8 ✗ `actions/setup-node@v4` — input `node-versionx` is not accepted by this action — did you mean `node-version`? [build:1]
 .github/workflows/ci.yml:11 ⚠ `secrets.DEPLOY_KEY` is not a configured repo secret — if it's an org or environment secret, you can ignore this
@@ -35,7 +35,7 @@ Static linters — [actionlint](https://github.com/rhysd/actionlint) chief among
 them, and it's excellent — check whether your workflow is *well-formed*. They
 cannot check whether it is *true*, because truth lives on the server:
 
-| Question | Static linter | preflight |
+| Question | Static linter | wontfly |
 |---|---|---|
 | Is the YAML valid? Is `runs-on` a real label? | ✅ | — use actionlint |
 | Does `actions/checkout@v99` **exist**? | ❌ can't know | ✅ |
@@ -43,27 +43,27 @@ cannot check whether it is *true*, because truth lives on the server:
 | Is `secrets.DEPLOY_KEY` **configured** on this repo? | ❌ can't know | ✅ |
 | Is this action **pinned** to an immutable SHA? | ❌ | ✅ and `--pin` fixes it |
 
-They're complementary. Run actionlint for structure, `preflight` for reality.
+They're complementary. Run actionlint for structure, `wontfly` for reality.
 
 ## Install
 
 ```bash
-cargo install preflight-ci      # binary is called `preflight`
+cargo install wontfly      # binary is called `wontfly`
 ```
 
-Or grab a binary from [Releases](https://github.com/Saivineeth147/preflight/releases).
+Or grab a binary from [Releases](https://github.com/Saivineeth147/wontfly/releases).
 
-`preflight` uses `GITHUB_TOKEN`/`GH_TOKEN` if set, otherwise falls back to
+`wontfly` uses `GITHUB_TOKEN`/`GH_TOKEN` if set, otherwise falls back to
 `gh auth token`. Without a token it still works on public actions, just against
 GitHub's 60-requests/hour unauthenticated limit.
 
 ## Use
 
 ```bash
-preflight                            # check .github/workflows
-preflight path/to/workflow.yml       # check specific files
-preflight --json                     # machine-readable, for CI
-preflight --offline                  # parse/validate only, no network
+wontfly                            # check .github/workflows
+wontfly path/to/workflow.yml       # check specific files
+wontfly --json                     # machine-readable, for CI
+wontfly --offline                  # parse/validate only, no network
 ```
 
 Exit codes: `0` clean · `1` at least one error · `2` the tool itself failed.
@@ -78,7 +78,7 @@ reached ~23,000 repositories in March 2025 and dumped their CI secrets. Pinning
 to a full commit SHA is the single highest-impact control against it.
 
 ```console
-$ preflight --pin
+$ wontfly --pin
 pinned 2 action(s) in .github/workflows/ci.yml
 ```
 
@@ -119,17 +119,17 @@ A checker you don't trust is a checker you turn off. The rules:
 
 ```yaml
 - uses: actions/checkout@v4
-- run: cargo install preflight-ci
-- run: preflight --json
+- run: cargo install wontfly
+- run: wontfly --json
   env:
     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 ## Design
 
-Three crates: `preflight-core` is pure (parsing, checks, SHA rewriting) with
-zero I/O; `preflight-github` holds every network call behind one trait;
-`preflight-cli` composes them. Because I/O sits behind that single seam, the
+Three crates: `wontfly-core` is pure (parsing, checks, SHA rewriting) with
+zero I/O; `wontfly-github` holds every network call behind one trait;
+`wontfly-cli` composes them. Because I/O sits behind that single seam, the
 entire check engine is tested offline with no token — and network behaviour is
 tested against a mock server, including the failure modes (403, 5xx, timeouts,
 malformed responses) that decide whether we stay quiet or cry wolf.
