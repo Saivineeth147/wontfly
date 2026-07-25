@@ -2,3 +2,6 @@
 **/*.rs.bk
 *.pdb
 .DS_Store
+
+# Demo workspace used to record docs/demo.gif (the GIF itself is committed).
+/.demo/.github

@@ -18,14 +18,7 @@ requires asking GitHub.
 
 `wontfly` asks.
 
-```console
-$ wontfly
-.github/workflows/ci.yml:7 ✗ `actions/checkout@v99` — version `v99` does not exist (the run fails immediately) [build:0]
-.github/workflows/ci.yml:8 ✗ `actions/setup-node@v4` — input `node-versionx` is not accepted by this action — did you mean `node-version`? [build:1]
-.github/workflows/ci.yml:11 ⚠ `secrets.DEPLOY_KEY` is not a configured repo secret — if it's an org or environment secret, you can ignore this
-
-2 error(s), 1 warning(s)
-```
+![wontfly finding three bugs in a valid-looking workflow](./docs/demo.gif)
 
 Three seconds, on your machine, before the push.
 
